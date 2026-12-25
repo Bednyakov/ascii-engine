@@ -30,8 +30,8 @@ def terminal(sample, indices, fps):
     cols, rows = shutil.get_terminal_size((90, 44))
     light, glyph, _ = sample(indices.start)
     height, width = light.shape
-    scale = min(1., (cols-1)/width, (rows-1)/height)
-    w, h = max(1, int(width*scale)), max(1, int(height*scale))
+    w = max(1, min(cols-1, width))
+    h = max(1, min(rows-1, height))
     xs = np.linspace(0, width-1, w).round().astype(int)
     ys = np.linspace(0, height-1, h).round().astype(int)
     out = sys.stdout

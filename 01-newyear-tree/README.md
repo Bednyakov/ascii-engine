@@ -1,24 +1,24 @@
 # 01 · New Year Tree
 
-A skeleton scene for the shared engine: an ASCII New Year tree with twinkling
-garland lights, glowing ornaments, drifting snow and a star that breathes.
+A dense, layered ASCII New Year scene: a large, heavily textured spruce
+beneath a glowing star, surrounded by moonlit pines, a cabin, a lantern,
+presents and a sled.
 
 ![A green ASCII New Year tree with twinkling lights under a golden star](preview.webp)
 
 | File | What it does |
 | --- | --- |
-| [render.py](render.py) | The scene: tree geometry, garland twinkle, snowfall and the star. |
+| [render.py](render.py) | The scene: layered winter landscape, dense spruce foliage, branch structure, garlands, presents and animation. |
 | [../engine/](../engine/) | The shared ASCII raster, glow compositor and terminal / PNG / MP4 drivers. |
-| [requirements.txt](requirements.txt) | Pin the Python dependencies. |
+| [requirements.txt](requirements.txt) | Pin dependencies for standalone installs; repository tooling uses the root `uv.lock`. |
 
 ## Run the renderer
 
-From this folder:
+Install dependencies from the repository root with `make install`. Then run
+these commands from this folder:
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
+uv run --project .. python render.py
 ```
 
 MP4 export requires FFmpeg with libx264 on your PATH. The renderer uses Menlo
@@ -27,19 +27,23 @@ on macOS and DejaVu Sans Mono elsewhere.
 ### Play in the terminal
 
 ```sh
-python3 render.py
+uv run --project .. python render.py
 ```
+
+The terminal renderer fills the available terminal columns and rows instead of
+applying a one-sided scale, so the spruce uses substantially more of the
+screen and retains more of the branch, ornament and garland detail.
 
 ### Export a PNG frame
 
 ```sh
-python3 render.py --png tree.png --time 3
+uv run --project .. python render.py --png tree.png --time 3
 ```
 
 ### Render an MP4
 
 ```sh
-python3 render.py --mp4 tree.mp4
+uv run --project .. python render.py --mp4 tree.mp4
 ```
 
 Both exports appear in `01-newyear-tree/` at 720 × 1280. The silent movie runs

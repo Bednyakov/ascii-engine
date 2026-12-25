@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Tooling
+.ruff_cache/
+
+# Render outputs
+*.png
+*.mp4

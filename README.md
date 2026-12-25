@@ -18,22 +18,34 @@ frame at a chosen time, and render an MP4.
   </tr>
 </table>
 
-## Run a scene
+## Development
 
-From the repository root:
+Requires Python 3.12, [uv](https://docs.astral.sh/uv/) and GNU Make. From the
+repository root, install the locked dependencies and development tools:
 
 ```sh
-cd 01-newyear-tree
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 render.py                      # play in the terminal
-python3 render.py --png tree.png --time 3
-python3 render.py --mp4 tree.mp4
+make install
 ```
 
-Python 3.9+ with NumPy, OpenCV and Pillow. MP4 export needs FFmpeg with libx264
-on your PATH.
+The main Make targets are:
+
+```sh
+make run      # play the New Year tree in the terminal
+make lint     # check Python files with Ruff
+make format   # format Python files with Ruff
+```
+
+MP4 export needs FFmpeg with libx264 on your PATH.
+
+## Run a scene
+
+From the repository root, run or export the scene with `uv`:
+
+```sh
+uv run --locked python 01-newyear-tree/render.py
+uv run --locked python 01-newyear-tree/render.py --png tree.png --time 3
+uv run --locked python 01-newyear-tree/render.py --mp4 tree.mp4
+```
 
 ## Create a scene
 
